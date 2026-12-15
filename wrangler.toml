@@ -1,0 +1,7 @@
+name = "url-shorten-worker"
+main = "index.js"
+compatibility_date = "2024-12-01"
+
+[[kv_namespaces]]
+binding = "LINKS"
+id = "00000000000000000000000000000000"

@@ -1,0 +1,10 @@
+{
+  "name": "url-shorten-worker",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --var CAPTCHA_ENABLED:false --var DASHBOARD_ENABLED:true"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
