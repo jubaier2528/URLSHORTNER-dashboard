@@ -2,7 +2,11 @@
   "name": "url-shorten-worker",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev --local --ip 127.0.0.1 --var CAPTCHA_ENABLED:false --var DASHBOARD_ENABLED:true"
+    "dev": "wrangler dev --local --ip 127.0.0.1 --var CAPTCHA_ENABLED:false --var DASHBOARD_ENABLED:true",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"
