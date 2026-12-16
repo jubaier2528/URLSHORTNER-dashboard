@@ -13,3 +13,7 @@ services:
     envVars:
       - key: DATA_DIR
         value: /var/data
+      - key: DASHBOARD_ENABLED
+        value: "true"
+      - key: DASHBOARD_PASSWORD
+        sync: false

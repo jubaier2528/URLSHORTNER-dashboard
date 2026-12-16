@@ -138,7 +138,7 @@ const dashboardHtml = `<!DOCTYPE html>
     <header>
       <div>
         <h1>URL Shortener Dashboard</h1>
-        <p class="muted">Manage links stored on this local machine.</p>
+        <p class="muted">Create, edit, and manage short links on your domain.</p>
       </div>
       <div class="actions">
         <button id="refresh" type="button">Refresh</button>
@@ -1318,9 +1318,6 @@ async function handleDashboardRequest(request, requestURL) {
   }
 
   if (!config.dashboard_enabled) return htmlResponse(html404, 404, {}, request.method)
-  if (requestURL.hostname !== "localhost" && requestURL.hostname !== "127.0.0.1") {
-    return htmlResponse(html404, 404, {}, request.method)
-  }
 
   if (pathname === "/dashboard" || pathname === "/dashboard/") {
     if (request.method !== "GET" && request.method !== "HEAD") {
