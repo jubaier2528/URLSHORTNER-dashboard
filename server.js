@@ -85,7 +85,12 @@ if (typeof workerFetch !== "function") {
 
 const server = http.createServer(async (incoming, outgoing) => {
   try {
-    const requestUrl = new URL(incoming.url || "/", `http://${incoming.headers.host || "localhost"}`)
+    const forwardedProto = incoming.headers["x-forwarded-proto"]
+    const externalProtocol = typeof forwardedProto === "string"
+      ? forwardedProto.split(",")[0].trim().toLowerCase()
+      : ""
+    const protocol = externalProtocol === "https" ? "https:" : "http:"
+    const requestUrl = new URL(incoming.url || "/", `${protocol}//${incoming.headers.host || "localhost"}`)
     if (requestUrl.pathname === "/healthz") {
       outgoing.writeHead(200, { "content-type": "text/plain; charset=UTF-8" })
       outgoing.end("ok")
